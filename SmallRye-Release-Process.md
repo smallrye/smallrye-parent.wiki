@@ -91,10 +91,10 @@ This requires some configuration and setup, but once done, it should be straight
 * Closes the associated Milestone, generates Changelog from the Milestone issues and creates a Github Release.
 
 **Resources**
-https://github.com/radcortez/smallrye-config-release/blob/master/.github/workflows/pre-release.yml
-https://github.com/radcortez/smallrye-config-release/blob/master/.github/workflows/release.yml
-https://github.com/radcortez/project-version-action
-https://github.com/radcortez/milestone-review-action
-https://github.com/radcortez/milestone-release-action
+* https://github.com/radcortez/smallrye-config-release/blob/master/.github/workflows/pre-release.yml
+* https://github.com/radcortez/smallrye-config-release/blob/master/.github/workflows/release.yml
+* https://github.com/radcortez/project-version-action
+* https://github.com/radcortez/milestone-review-action
+* https://github.com/radcortez/milestone-release-action
 
 
