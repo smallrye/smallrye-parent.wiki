@@ -37,7 +37,7 @@ Ideally the Release Process should follow these steps:
 * Publish the change log in a Github Release
 * Leave the code ready for the next development iteration
 
-### Implementations
+### Alternatives
 
 #### Shell and Kotlin scripts
 
@@ -45,25 +45,49 @@ In SmallRye Mutity, Clement did a fantastic work to implement most of these requ
 
 The master is using the 999-SNAPSHOT version to avoid a commit during the release process bumping the and for the development version to never change.
 
+**Implementation**
+
 The release is initiated via a curl command, by posting a payload that checks what version should be released and branch to use. This is done by checking previous tags and either incrementing the minor or the micro version. The version is then used with the Maven Version Plugin to update the project version, tag the code and deploy to Maven Central.
 
 After the release is done, a Changelog is generated from the issues associated with the Milestone and a Github Release is created in the Project Repository.
 
-##### Resources
+**Resources**
 * https://github.com/smallrye/smallrye-mutiny/blob/master/.github/workflows/build-master.yml
 * https://github.com/smallrye/smallrye-mutiny/blob/master/.github/workflows/deployment.yml
 * https://github.com/smallrye/smallrye-mutiny/blob/master/CONTRIBUTING.md#deployment-and-release
 
 #### Pull Request
 
-Alternative, a Release Process via opening a Pull Request can be achieved. The trick is to keep a file in the repository with the project version that can be changed and committed just with the content of the version to be released. The branch of the commit indicates which branch should be used for release.
+A Release Process via opening a Pull Request can be achieved. The trick is to keep a file in the repository with the project version that can be changed and committed just with the content of the version to be released. The branch of the commit indicates which branch should be used for release.
 
 The Pull Request allows you to implement and perform all the checks as part of the Pull Request status. The built-in features of review and approval allow for other committers to approve or veto the release.
 
 The Pull Request Merge will actually trigger the build and it can even be done by reusing the scripts developed in SmallRye Mutiny.
 
+**Implementation**
 
+This requires some configuration and setup, but once done, it should be straightforward to publish the release.
 
+**Requirements**
+
+* Add branch protection rules in Settings for `master`
+  * Set Require pull request reviews before merging (at least 1 reviewer)
+  * Set Dismiss stale pull request approvals when new commits are pushed
+  * Set Require review from Code Owners
+  * Set Require status checks to pass before merging (check the build checks)
+* Create a `.github/release/version` file. Add the project version in the file.
+* Create a `CODEOWNERS` file. Set who should be code owner for the release file. This will be used to set reviewers and approvals. 
+* Create a PAT (Personal Access Token) and set it a secret in the repo. For instance, `GITHUB_RELEASE_TOKEN`. This is required because the default Token used in Github Action doesn't have push access, so make sure to add a scope that can push to the repository.
+
+**Perform the Release**
+
+* Just change the version stored in `.github/release/version`, commit the file and open a Pull Request to the branch you want to release.
+* Immediately, a review request will be sent to the owners set in `CODEOWNERS`.
+* A few checks are performed (Milestone exists, issues open). If everything passes, the Github Action bot will also review and approve your Pull Request. If not, it will Request Changes. It assumes that the Milestone title is exactly the same as the project version.
+* If all checks pass and there is an Approved Review from any of the code owners, than you can Merge the Pull Request.
+* The Pull Request Merge will trigger the actual release.
+* It will read the new version from `.github/release/version` and use Maven Release Plugin to update the project and perform the release (set release version, tag the code, set new development version, release the code, deploy to Maven Central).
+* Closes the associated Milestone, generates Changelog from the Milestone issues and creates a Github Release.
 
 
 
