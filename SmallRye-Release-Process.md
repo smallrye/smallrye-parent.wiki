@@ -45,7 +45,14 @@ In SmallRye Mutity, Clement did a fantastic work to implement most of these requ
 
 The master is using the 999-SNAPSHOT version to avoid a commit during the release process bumping the and for the development version to never change.
 
-The release is initiated via a curl command, by posting a payload that checks what version should be released and branch to use. This is done by checking previous tags and either incrementing the minor or the micro version.
+The release is initiated via a curl command, by posting a payload that checks what version should be released and branch to use. This is done by checking previous tags and either incrementing the minor or the micro version. The version is then used with the Maven Version Plugin to update the project version, tag the code and deploy to Maven Central.
+
+After the release is done, a Changelog is generated from the issues associated with the Milestone and a Github Release is created in the Project Repository.
+
+##### Resources
+* https://github.com/smallrye/smallrye-mutiny/blob/master/.github/workflows/build-master.yml
+* https://github.com/smallrye/smallrye-mutiny/blob/master/.github/workflows/deployment.yml
+* https://github.com/smallrye/smallrye-mutiny/blob/master/CONTRIBUTING.md#deployment-and-release
 
 #### Pull Request
 
@@ -54,8 +61,6 @@ Alternative, a Release Process via opening a Pull Request can be achieved. The t
 The Pull Request allows you to implement and perform all the checks as part of the Pull Request status. The built-in features of review and approval allow for other committers to approve or veto the release.
 
 The Pull Request Merge will actually trigger the build and it can even be done by reusing the scripts developed in SmallRye Mutiny.
-
-Alternative, calls to the Github API, could be implemented directly in the Github Workflow, using Github script. 
 
 
 
