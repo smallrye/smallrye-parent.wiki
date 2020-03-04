@@ -1,0 +1,76 @@
+SmallRye documentation resides https://jmartisk.github.io/smallrye.github.io/docs/index.html[on this URL].
+
+*TODO*: fix the link after it is actually visible at smallrye.io site
+
+For unified documentation across all SmallRye projects, we use Asciidoc and Antora.
+Each project should have a `doc` directory in the root of its repository that contains the directory structure
+required by Antora. For an example, see how this is done in
+https://github.com/jmartisk/smallrye-metrics/tree/2.4.x-docs/doc[Metrics]
+
+*TODO*: fix the link after that is merged into the main repo
+
+This structure needs to be present in each branch that should be included in the generated site. Each such branch
+corresponds to one version of the project and contains the documentation relevant to that particular project version.
+For example, documentation for project version 1.3.0 should be maintained in a branch named `1.3.x` so that
+it is possible to update the documentation over time by pushing changes to the `1.3.x` branch and rebuilding
+the website.
+
+== Compiling the website locally to check your changes
+
+It is possible to build documentation for just one project locally without having to push anything to GitHub.
+For that, projects need their own `antora-playbook.yml` file that describes that documentation should be built
+from local filesystem sources. See
+https://github.com/jmartisk/smallrye-metrics/blob/2.4.x-docs/doc/antora-playbook.yml[example].
+
+*TODO*: fix the link after that is merged into the main repo
+
+To compile the website, navigate to the directory containing this file
+and execute `antora generate antora-playbook.yml`. The site should appear in the `build/site` directory.
+
+== Infrastructure for aggregating the docs
+The most important file that glues it all together is the
+https://github.com/jmartisk/smallrye.github.io/blob/docs/docs/antora-playbook.yml[aggregate Antora playbook] in
+the `smallrye.github.io` repository.
+
+*TODO*: fix the link after that is merged into the main repo
+
+Most importantly, it declares the repositories and branches that should be used as documentation sources
+used in the generated website. To build the documentation site, go to the directory containing that playbook
+and execute `antora generate antora-playbook.yml`. This will create output in the `build/site` subdirectory.
+To make the documentation work on the generated GitHub pages, the contents of `build/site` need to be copied into
+the `docs` directory in the root of the `master` branch, which is the one where the generated live content resides.
+This build and copy is performed by a CI job - see below.
+
+== Updating the live website
+After changes are pushed to the branch containing the documentation that should be included, the website needs to be
+rebuilt. For building the website, we use a
+https://semaphoreci.com/smallrye/smallrye-github-io/servers/github-pages[Semaphore job]. This job is executed
+each time when there is a change pushed to the
+http://github.com/smallrye/smallrye.github.io[smallrye.github.io repository]. If you only pushed changes to
+a branch of a SmallRye project, but didn't update anything in the `smallrye.github.io` repository, then to
+get the documentation site rebuilt, you need to execute the semaphore job manually.
+
+== The SmallRye Antora UI bundle
+
+The UI bundle that defines the look and feel of the generated website resides in its own
+https://github.com/jmartisk/smallrye-antora-ui[repository]
+
+*TODO*: fix the link after the repo is moved under the SmallRye org
+
+The build output is the `build/ui-bundle.zip` file which is the file that is later used by Antora playbooks
+for generating the actual site.
+
+You can generate the bundle by executing `gulp pack` from the root of the repository (you will also need to
+execute `npm install` before building it for the first time).
+
+At the moment, we include the `build/ui-bundle.zip` directly in the master
+branch of the repository so that Antora playbooks can reference the LATEST version of the bundle by a URL such as
+https://github.com/jmartisk/smallrye-antora-ui/blob/master/build/ui-bundle.zip?raw=true
+
+*TODO*: fix the link
+
+This means that each time you perform a change in the UI definition, you need to rebuild the `ui-bundle.zip` file
+AND include the updated bundle in your changes!
+In the future, we would like to publish that file as an artifact from an automatically executed workflow, but GitHub
+does not yet support publishing such artifacts on a universally accessible URL:
+see https://github.com/actions/upload-artifact/issues/21
