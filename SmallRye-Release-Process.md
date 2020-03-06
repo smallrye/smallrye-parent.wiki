@@ -75,25 +75,36 @@ This requires some configuration and setup, but once done, it should be straight
   * Set Dismiss stale pull request approvals when new commits are pushed
   * Set Require review from Code Owners
   * Set Require status checks to pass before merging (check the build checks)
-* Create a `.github/release/version` file. Add the project version in the file.
+* Create a project metadata `.github/project.yml` file. This is used to read properties and expose them between steps. Check below for a possible format.
 * Create a `CODEOWNERS` file. Set who should be code owner for the release file. This will be used to set reviewers and approvals. 
 * Create a PAT (Personal Access Token) and set it a secret in the repo. For instance, `GITHUB_RELEASE_TOKEN`. This is required because the default Token used in Github Action doesn't have push access, so make sure to add a scope that can push to the repository.
 * Add the appropriate Github Actions workflows. Check Resources.
 
+**project.yml sample file**
+
+```yml
+name: SmallRye Config
+release:
+  current-version: 2.0.0
+  next-version: 2.0.1-SNAPSHOT
+```
+
+This file can contain any metadata required by the project. For now, it is used to state the current and next version for release, but it can be used for other stuff. The [Project Metadata Action](https://github.com/radcortez/project-metadata-action) reads the file and expose all its properties as output parameters to use across Github Actions Workflows steps.
+
 **Perform the Release**
 
-* Just change the version stored in `.github/release/version`, commit the file and open a Pull Request to the branch you want to release.
+* Just change the current-version and next-version properties stored in `.github/project.yml`, commit the file and open a Pull Request to the branch you want to release.
 * Immediately, a review request will be sent to the owners set in `CODEOWNERS`.
 * A few checks are performed (Milestone exists, issues open). If everything passes, the Github Action bot will also review and approve your Pull Request. If not, it will Request Changes. It assumes that the Milestone title is exactly the same as the project version.
 * If all checks pass and there is an Approved Review from any of the code owners, than you can Merge the Pull Request.
 * The Pull Request Merge will trigger the actual release.
-* It will read the new version from `.github/release/version` and use Maven Release Plugin to update the project and perform the release (set release version, tag the code, set new development version, release the code, deploy to Maven Central).
+* It will read the release version and new development version from `.github/project,yml` and use Maven Release Plugin to update the project and perform the release (set release version, tag the code, set new development version, release the code, deploy to Maven Central).
 * Closes the associated Milestone, generates Changelog from the Milestone issues and creates a Github Release.
 
 **Resources**
 * https://github.com/radcortez/smallrye-config-release/blob/master/.github/workflows/pre-release.yml
 * https://github.com/radcortez/smallrye-config-release/blob/master/.github/workflows/release.yml
-* https://github.com/radcortez/project-version-action
+* https://github.com/radcortez/project-metadata-action
 * https://github.com/radcortez/milestone-review-action
 * https://github.com/radcortez/milestone-release-action
 
