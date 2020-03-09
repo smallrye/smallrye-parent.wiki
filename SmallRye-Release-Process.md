@@ -58,7 +58,7 @@ After the release is done, a Changelog is generated from the issues associated w
 
 #### Pull Request
 
-A Release Process via opening a Pull Request can be achieved. The trick is to keep a file in the repository with the project version that can be changed and committed just with the content of the version to be released. The branch of the commit indicates which branch should be used for release.
+A Release Process via opening a Pull Request can be achieved. The trick is to keep a file in the repository with the project version that can be modified and committed. This will signal the Workflow that a release needs to be performed and which version should be used. The branch of the commit indicates which branch should be used for release.
 
 The Pull Request allows you to implement and perform all the checks as part of the Pull Request status. The built-in features of review and approval allow for other committers to approve or veto the release.
 
@@ -78,7 +78,24 @@ This requires some configuration and setup, but once done, it should be straight
 * Create a project metadata `.github/project.yml` file. This is used to read properties and expose them between steps. Check below for a possible format.
 * Create a `CODEOWNERS` file. Set who should be code owner for the release file. This will be used to set reviewers and approvals. 
 * Create a PAT (Personal Access Token) and set it a secret in the repo. For instance, `GITHUB_RELEASE_TOKEN`. This is required because the default Token used in Github Action doesn't have push access, so make sure to add a scope that can push to the repository.
-* Add the appropriate Github Actions workflows. Check Resources.
+* Add the Github Workflow Files
+  * https://github.com/smallrye/smallrye-config/blob/master/.github/workflows/build.yml
+  * https://github.com/smallrye/smallrye-config/blob/master/.github/workflows/pre-release.yml
+  * https://github.com/smallrye/smallrye-config/blob/master/.github/workflows/release.yml
+* Add encrypted versions of `maven-settings.xml` and `smallrye-sign.asc. These are used to push to Maven Central and sign the generated JAR's.
+  * https://github.com/smallrye/smallrye-config/blob/master/.github/release/maven-settings.xml.gpg
+  * https://github.com/smallrye/smallrye-config/blob/master/.github/release/smallrye-sign.asc.gpg
+* Add the secret to decrypt the files in the repo. Use the name `SECRET_PASSPHRASE`
+* The project Parent POM may require changes to the Maven Release Plugin. Ideally, you want to set the following configuration:
+  * autoVersionSubmodules = true
+  * tagNameFormat = @{project.version}
+  * preparationGoals = clean install
+  * pushChanges = false
+  * localCheckout = true
+  * remoteTagging = false
+  * arguments = -DskipTests ${release.arguments}
+* **Push all changes to target Repo to activate the Workflows (don't use a Pull Request or it may trigger the Release Workflow)**
+
 
 **project.yml sample file**
 
