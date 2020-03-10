@@ -110,7 +110,8 @@ This file can contain any metadata required by the project. For now, it is used 
 
 **Perform the Release**
 
-* Just change the current-version and next-version properties stored in `.github/project.yml`, commit the file and open a Pull Request to the branch you want to release. The Pull Request needs to come from a branch in the origin repository. Right now, by security reasons, secrets are not propagated to forks, even for Pull Requests opened in the original repository (https://github.community/t5/GitHub-Actions/Github-Workflow-not-running-from-pull-request-from-forked/m-p/33547/highlight/true#M1555)
+* Just change the current-version and next-version properties stored in `.github/project.yml`, commit the file and open a Pull Request to the branch you want to release. The Pull Request needs to come from a branch in the origin repository. 
+* **Right now, by security reasons, secrets are not propagated to forks, even for Pull Requests opened in the original repository **(https://github.community/t5/GitHub-Actions/Github-Workflow-not-running-from-pull-request-from-forked/m-p/33547/highlight/true#M1555)
 * Immediately, a review request will be sent to the owners set in `CODEOWNERS`.
 * A few checks are performed (Milestone exists, issues open). If everything passes, the Github Action bot will also review and approve your Pull Request. If not, it will Request Changes. It assumes that the Milestone title is exactly the same as the project version.
 * If all checks pass and there is an Approved Review from any of the code owners, than you can Merge the Pull Request.
