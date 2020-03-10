@@ -39,7 +39,7 @@ Ideally the Release Process should follow these steps:
 
 ### Alternatives
 
-#### Shell and Kotlin scripts
+#### Shell and Kotlin model
 
 In SmallRye Mutity, Clement did a fantastic work to implement most of these requirements. These are implemented with shell (for Git and Maven) and kotlin scripts (for Github API's calls).
 
@@ -56,7 +56,7 @@ After the release is done, a Changelog is generated from the issues associated w
 * https://github.com/smallrye/smallrye-mutiny/blob/master/.github/workflows/deployment.yml
 * https://github.com/smallrye/smallrye-mutiny/blob/master/CONTRIBUTING.md#deployment-and-release
 
-#### Pull Request
+#### Pull Request model
 
 A Release Process via opening a Pull Request can be achieved. The trick is to keep a file in the repository with the project version that can be modified and committed. This will signal the Workflow that a release needs to be performed and which version should be used. The branch of the commit indicates which branch should be used for release.
 
@@ -110,8 +110,8 @@ This file can contain any metadata required by the project. For now, it is used 
 
 **Perform the Release**
 
-* Just change the current-version and next-version properties stored in `.github/project.yml`, commit the file and open a Pull Request to the branch you want to release. The Pull Request needs to come from a branch in the origin repository. 
-* **Right now, by security reasons, secrets are not propagated to forks, even for Pull Requests opened in the original repository **(https://github.community/t5/GitHub-Actions/Github-Workflow-not-running-from-pull-request-from-forked/m-p/33547/highlight/true#M1555)
+* Just change the current-version and next-version properties stored in `.github/project.yml`, commit the file and open a Pull Request to the branch you want to release. 
+* **The Pull Request needs to come from a branch in the origin repository.** Right now, by security reasons, secrets are not propagated to forks, even for Pull Requests opened in the original repository (https://github.community/t5/GitHub-Actions/Github-Workflow-not-running-from-pull-request-from-forked/m-p/33547/highlight/true#M1555)
 * Immediately, a review request will be sent to the owners set in `CODEOWNERS`.
 * A few checks are performed (Milestone exists, issues open). If everything passes, the Github Action bot will also review and approve your Pull Request. If not, it will Request Changes. It assumes that the Milestone title is exactly the same as the project version.
 * If all checks pass and there is an Approved Review from any of the code owners, than you can Merge the Pull Request.
