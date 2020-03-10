@@ -1,6 +1,4 @@
-SmallRye documentation resides https://jmartisk.github.io/smallrye.github.io/docs/index.html[on this URL].
-
-*TODO*: fix the link after it is actually visible at smallrye.io site
+SmallRye documentation resides https://smallrye.io/docs/index.html[on this URL].
 
 For unified documentation across all SmallRye projects, we use Asciidoc and Antora.
 Each project should have a `doc` directory in the root of its repository that contains the directory structure
@@ -28,12 +26,8 @@ and execute `antora generate antora-playbook.yml`. The site should appear in the
 
 == Infrastructure for aggregating the docs
 The most important file that glues it all together is the
-https://github.com/jmartisk/smallrye.github.io/blob/docs/docs/antora-playbook.yml[aggregate Antora playbook] in
-the `smallrye.github.io` repository.
-
-*TODO*: fix the link after that is merged into the main repo
-
-Most importantly, it declares the repositories and branches that should be used as documentation sources
+https://github.com/smallrye/smallrye.github.io/blob/docs/docs/antora-playbook.yml[aggregate Antora playbook] in
+the `smallrye.github.io` repository. Most importantly, it declares the repositories and branches that should be used as documentation sources
 used in the generated website. To build the documentation site, go to the directory containing that playbook
 and execute `antora generate antora-playbook.yml`. This will create output in the `build/site` subdirectory.
 To make the documentation work on the generated GitHub pages, the contents of `build/site` need to be copied into
