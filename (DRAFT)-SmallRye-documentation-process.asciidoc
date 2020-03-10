@@ -14,6 +14,9 @@ it is possible to update the documentation over time by pushing changes to the `
 the website.
 
 == Compiling the website locally to check your changes
+To compile the site, you will need Antora. The TLDR command to install it globally on your system is
+`npm i -g @antora/cli@2.2 @antora/site-generator-default@2.2`
+See https://docs.antora.org/antora/2.2/install/install-antora/[Antora documentation] for more info.
 
 It is possible to build documentation for just one project locally without having to push anything to GitHub.
 For that, projects need their own `antora-playbook.yml` file that describes that documentation should be built
@@ -60,4 +63,4 @@ https://github.com/smallrye/smallrye-antora-ui/blob/master/build/ui-bundle.zip?r
 AND include the updated bundle in your changes!
 In the future, we would like to publish that file as an artifact from an automatically executed workflow, but GitHub
 does not yet support publishing such artifacts on a universally accessible URL:
-see https://github.com/actions/upload-artifact/issues/21
+see https://github.com/actions/upload-artifact/issues/21[Related GitHub action issue]
