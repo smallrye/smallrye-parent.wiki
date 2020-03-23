@@ -13,8 +13,9 @@ the website.
 
 == Compiling the website locally to check your changes
 To compile the site, you will need Antora. The TLDR command to install it globally on your system is
-`npm i -g @antora/cli@2.2 @antora/site-generator-default@2.2`
+`npm i -g @antora/cli@2.3.0-beta.1 @antora/site-generator-default@2.3.0-beta.1`
 See https://docs.antora.org/antora/2.2/install/install-antora/[Antora documentation] for more info.
+Make sure you're using 2.3 rather than 2.2 because 2.3 allows to declare variables in the component descriptor in addition to having them in the global playbook (and having them in the global playbook is very cumbersome)
 
 It is possible to build documentation for just one project locally without having to push anything to GitHub.
 For that, projects need their own `antora-playbook.yml` file that describes that documentation should be built
