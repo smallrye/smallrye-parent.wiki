@@ -76,7 +76,7 @@ This requires some configuration and setup, but once done, it should be straight
   * Set Require review from Code Owners
   * Set Require status checks to pass before merging for the GH Actions (check the build checks)
 * Create a project metadata `.github/project.yml` file. This is used to read properties and expose them between steps. Check below for a possible format.
-* Create a `CODEOWNERS` file. Set who should be code owner for the release file. This will be used to set reviewers and approvals. 
+* Create a `CODEOWNERS` file. Set who should be code owner for the release file. This will be used to set reviewers and approvals. Usually, it will be the team responsible for the project: https://github.com/orgs/smallrye/teams.
 * Create a PAT (Personal Access Token) and set it a secret in the repo. For instance, `GITHUB_RELEASE_TOKEN`. This is required because the default Token used in Github Action doesn't have push access, so make sure to add a scope that can push to the repository.
 * Add the Github Workflow Files
   * https://github.com/smallrye/smallrye-config/blob/master/.github/workflows/build.yml
