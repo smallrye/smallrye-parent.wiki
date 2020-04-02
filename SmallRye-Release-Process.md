@@ -90,14 +90,47 @@ This requires some configuration and setup, but once done, it should be straight
 * The project Parent POM may require changes to the Maven Release Plugin. Ideally, you want to set the following configuration:
   * autoVersionSubmodules = true
   * tagNameFormat = @{project.version}
-  * preparationGoals = clean install
+  * preparationGoals = verify
   * pushChanges = false
   * localCheckout = true
   * remoteTagging = false
   * arguments = -DskipTests ${release.arguments}
+
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-release-plugin</artifactId>
+    <version>${version.release.plugin}</version>
+    <configuration>
+        <autoVersionSubmodules>true</autoVersionSubmodules>
+        <tagNameFormat>@{project.version}</tagNameFormat>
+        <preparationGoals>verify</preparationGoals>
+        <pushChanges>false</pushChanges>
+        <localCheckout>true</localCheckout>
+        <remoteTagging>false</remoteTagging>
+        <arguments>-DskipTests ${release.arguments}</arguments>
+    </configuration>
+</plugin>
+```
+
 * You also need to set the Maven GPG Plugin to use the following configuration:
   * --pinentry-mode
   * loopback
+
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-gpg-plugin</artifactId>
+    <version>1.6</version>
+    <configuration>
+        <gpgArguments>
+            <arg>--pinentry-mode</arg>
+            <arg>loopback</arg>
+        </gpgArguments>
+    </configuration>
+</plugin>
+```
+
 * **Push all changes to target Repo to activate the Workflows (don't use a Pull Request or it may trigger the Release Workflow)** This is because you also need to push the `project.yml` file and the release workflows monitor changes to this file. Alternative, push this file first and then the workflows.
 
 **project.yml sample file**
