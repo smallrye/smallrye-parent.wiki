@@ -95,8 +95,10 @@ This requires some configuration and setup, but once done, it should be straight
   * localCheckout = true
   * remoteTagging = false
   * arguments = -DskipTests ${release.arguments}
+* You also need to set the Maven GPG Plugin to use the following configuration:
+  * --pinentry-mode
+  * loopback
 * **Push all changes to target Repo to activate the Workflows (don't use a Pull Request or it may trigger the Release Workflow)** This is because you also need to push the `project.yml` file and the release workflows monitor changes to this file. Alternative, push this file first and then the workflows.
-
 
 **project.yml sample file**
 
