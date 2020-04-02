@@ -74,7 +74,7 @@ This requires some configuration and setup, but once done, it should be straight
   * Set Require pull request reviews before merging (at least 1 reviewer)
   * Set Dismiss stale pull request approvals when new commits are pushed
   * Set Require review from Code Owners
-  * Set Require status checks to pass before merging (check the build checks)
+  * Set Require status checks to pass before merging for the GH Actions (check the build checks)
 * Create a project metadata `.github/project.yml` file. This is used to read properties and expose them between steps. Check below for a possible format.
 * Create a `CODEOWNERS` file. Set who should be code owner for the release file. This will be used to set reviewers and approvals. 
 * Create a PAT (Personal Access Token) and set it a secret in the repo. For instance, `GITHUB_RELEASE_TOKEN`. This is required because the default Token used in Github Action doesn't have push access, so make sure to add a scope that can push to the repository.
@@ -94,7 +94,7 @@ This requires some configuration and setup, but once done, it should be straight
   * localCheckout = true
   * remoteTagging = false
   * arguments = -DskipTests ${release.arguments}
-* **Push all changes to target Repo to activate the Workflows (don't use a Pull Request or it may trigger the Release Workflow)**
+* **Push all changes to target Repo to activate the Workflows (don't use a Pull Request or it may trigger the Release Workflow)** This is because you also need to push the `project.yml` file and the release workflows monitor changes to this file. Alternative, push this file first and then the workflows.
 
 
 **project.yml sample file**
