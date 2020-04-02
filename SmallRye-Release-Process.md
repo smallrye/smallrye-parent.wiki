@@ -78,7 +78,7 @@ This requires some configuration and setup, but once done, it should be straight
   * Set Require branches to be up to date before merging
 * Create a project metadata `.github/project.yml` file. This is used to read properties and expose them between steps. Check below for a possible format.
 * Create a `CODEOWNERS` file. Set who should be code owner for the release file. This will be used to set reviewers and approvals. Usually, it will be the team responsible for the project: https://github.com/orgs/smallrye/teams.
-* Create a PAT (Personal Access Token) and set it a secret in the repo. For instance, `GITHUB_RELEASE_TOKEN`. This is required because the default Token used in Github Action doesn't have push access, so make sure to add a scope that can push to the repository.
+* Create a PAT (Personal Access Token) and set it as secret in the repo. For instance, `GITHUB_RELEASE_TOKEN`. This is required because the default Token used in Github Actions doesn't have push access, so make sure to add a scope that can push to the repository and the Release action needs to push commits to the repository.
 * Add the Github Workflow Files
   * https://github.com/smallrye/smallrye-config/blob/master/.github/workflows/build.yml
   * https://github.com/smallrye/smallrye-config/blob/master/.github/workflows/pre-release.yml
@@ -131,6 +131,7 @@ This requires some configuration and setup, but once done, it should be straight
 </plugin>
 ```
 
+* Remember to add the secret in the repository for Sonar. Use `SONAR_TOKEN`.
 * **Push all changes to target Repo to activate the Workflows (don't use a Pull Request or it may trigger the Release Workflow)** This is because you also need to push the `project.yml` file and the release workflows monitor changes to this file. Alternative, push this file first and then the workflows.
 
 **project.yml sample file**
