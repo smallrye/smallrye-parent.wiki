@@ -112,7 +112,10 @@ This requires some configuration and setup, but once done, it should be straight
 </plugin>
 ```
 
-* Remember to add the secret in the repository for Sonar. Use `SONAR_TOKEN`.
+* Remember to add the following secrets in the Github repo settings for the CI to work properly:
+  ** RELEASE_TOKEN (PAT to run the release commands)
+  ** SECRET_PASSPHRASE (Secret to decrypt Maven release files)
+  ** SONAR_TOKEN (Secret to push Sonar analysis to SonarCloud)
 * **Push all changes to target Repo to activate the Workflows (don't use a Pull Request or it may trigger the Release Workflow)** This is because you also need to push the `project.yml` file and the release workflows monitor changes to this file. Alternative, push this file first and then the workflows.
 
 **project.yml sample file**
