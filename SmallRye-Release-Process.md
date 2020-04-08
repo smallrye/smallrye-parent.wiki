@@ -37,25 +37,6 @@ Ideally the Release Process should follow these steps:
 * Publish the change log in a Github Release
 * Leave the code ready for the next development iteration
 
-### Alternatives
-
-#### Shell and Kotlin model
-
-In SmallRye Mutity, Clement did a fantastic work to implement most of these requirements. These are implemented with shell (for Git and Maven) and kotlin scripts (for Github API's calls).
-
-The master is using the 999-SNAPSHOT version to avoid a commit during the release process bumping the and for the development version to never change.
-
-**Implementation**
-
-The release is initiated via a curl command, by posting a payload that checks what version should be released and branch to use. This is done by checking previous tags and either incrementing the minor or the micro version. The version is then used with the Maven Version Plugin to update the project version, tag the code and deploy to Maven Central.
-
-After the release is done, a Changelog is generated from the issues associated with the Milestone and a Github Release is created in the Project Repository.
-
-**Resources**
-* https://github.com/smallrye/smallrye-mutiny/blob/master/.github/workflows/build-master.yml
-* https://github.com/smallrye/smallrye-mutiny/blob/master/.github/workflows/deployment.yml
-* https://github.com/smallrye/smallrye-mutiny/blob/master/CONTRIBUTING.md#deployment-and-release
-
 #### Pull Request model
 
 A Release Process via opening a Pull Request can be achieved. The trick is to keep a file in the repository with the project version that can be modified and committed. This will signal the Workflow that a release needs to be performed and which version should be used. The branch of the commit indicates which branch should be used for release.
