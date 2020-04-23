@@ -1,5 +1,3 @@
-# SmallRye Release Process
-
 This wiki page is intended to document the Release Process of the SmallRye Projects.
 
 ## Present
