@@ -1,0 +1,129 @@
+Internationalization of messages, exceptions, and logging is an important aspect that all SmallRye projects need to incorporate.
+
+== General requirements
+
+If there are more than one or two modules in a project,
+it's helpful to create a document like https://github.com/smallrye/smallrye-config/blob/master/message-ranges.txt[this] to specify which modules use each message range.
+
+Here are some general requirements:
+
+* All interfaces should be `package-private` and not `public`
+* `projectCode` should be 5 characters and start with *SR* to represent SmallRye
+* Length of message identifiers is 5
+* Be sure to check tests that might validate log message or exception string content,
+as these will now be prefixed with a 10 character project code and number.
+
+== Messages
+
+If a project has messages and exceptions that need to be internationalized, the first step is to add the dependencies:
+
+[source,xml]
+----
+<dependency>
+  <groupId>org.jboss.logging</groupId>
+  <artifactId>jboss-logging-annotations</artifactId>
+</dependency>
+<dependency>
+  <groupId>org.jboss.logging</groupId>
+  <artifactId>jboss-logging-processor</artifactId>
+</dependency>
+----
+
+NOTE: The versions are defined in `smallrye-parent` and don't need to be specified
+
+Here is an example of a Message interface:
+
+[source,java]
+----
+@MessageBundle(projectCode = "SRCFG", length = 5)
+interface ConfigMessages {
+    ConfigMessages msg = Messages.getBundle(ConfigMessages.class);
+
+    @Message(id = 0, value = "The file %s was not found")
+    IllegalStateException fileNotFound(String fileName);
+
+    @Message(id = 1, value = "Failure while loading microprofile-config.properties files")
+    IllegalStateException failedToLoadConfig(@Cause Throwable throwable);
+}
+----
+
+`@Message` defines the id of the message (`0` becomes `00000`) and what the message should be,
+with any parameters defined.
+As can be seen from the example, the exception that is desired to be thrown should be the return type.
+If there is a root cause exception, it should be passed as a parameter and annotated with `@Cause`.
+
+The above messages would then be used as:
+
+[source,java]
+----
+throw ConfigMessages.msg.fileNotFound(myFileName);
+...
+throw ConfigMessages.msg.failedToLoadConfig(rootException);
+----
+
+== Logging
+
+If a project has log messages that need to be internationalized, the first step is to add the dependencies:
+
+[source,xml]
+----
+<dependency>
+  <groupId>org.jboss.logging</groupId>
+  <artifactId>jboss-logging</artifactId>
+</dependency>
+<dependency>
+  <groupId>org.jboss.logging</groupId>
+  <artifactId>jboss-logging-annotations</artifactId>
+</dependency>
+<dependency>
+  <groupId>org.jboss.logging</groupId>
+  <artifactId>jboss-logging-processor</artifactId>
+</dependency>
+----
+
+NOTE: The versions are defined in `smallrye-parent` and don't need to be specified
+
+NOTE: If the project needs Messages and Logging, then we only need the above three dependencies once
+
+Here is an example of a Logging interface:
+
+[source,java]
+----
+@MessageLogger(projectCode = "SRCFG", length = 5)
+public interface ConfigLogging extends BasicLogger {
+    ConfigLogging log = Logger.getMessageLogger(ConfigLogging.class, ConfigLogging.class.getPackage().getName());
+
+    @LogMessage(level = Logger.Level.WARN)
+    @Message(id = 1000, value = "Unable to get context classloader instance")
+    void failedToRetrieveClassloader();
+}
+----
+
+This time we use `@MessageLogger` on the class instead of `@MessageBundle`,
+but the properties are the same.
+
+`@LogMessage` defines the logger level for the specific log message.
+
+`@Message` works as before,
+defining the id of the message (`1000` becomes `01000`) and what the message should be,
+with any parameters defined.
+
+The above log method would then be used as:
+
+[source,java]
+----
+ConfigLogging.msg.failedToRetrieveClassloader();
+----
+
+== Guidance
+
+To know whether you need to implement the Message and Logging patterns above,
+there are several things to check:
+
+* Search for *`throw new`* in the code. Any usages should be replaced with an appropriate Message method call.
+* Search for *`Logger.getLogger`* to find where JBoss Logging or JUL Loggers might be created. Then change the usage to be an I18N Logger.
+
+== JBoss Logging Annotations
+
+Full details of the possible annotations are described
+https://jboss-logging.github.io/jboss-logging-tools/[here].
