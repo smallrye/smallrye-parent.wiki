@@ -1,7 +1,8 @@
 = Guides
 
-* https://github.com/smallrye/smallrye-parent/wiki/Documentation-process[Project Documentation]
-* https://github.com/smallrye/smallrye-parent/wiki/Release-Process[Release process]
+* link:../I18N-Messages-and-Logging[I18N Messages and Logging]
+* link:../Documentation-process[Project Documentation]
+* link:../Release-Process[Release process]
 
 = Contributing
 
