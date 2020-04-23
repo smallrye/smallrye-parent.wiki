@@ -1,8 +1,8 @@
 = Guides
 
-* link:../I18N-Messages-and-Logging[I18N Messages and Logging]
-* link:../Documentation-process[Project Documentation]
-* link:../Release-Process[Release process]
+* link:I18N-Messages-and-Logging[I18N Messages and Logging]
+* link:Documentation-process[Project Documentation]
+* link:Release-Process[Release process]
 
 = Contributing
 
@@ -18,7 +18,7 @@ Open an issue directly in GitHub within the appropriate SmallRye project reposit
 Through continued contributions to SmallRye projects,
 other committers on the project can nominate you to become a committer too!
 
-Check out the link:../Committer-Nomination-process[nomination process] for full details.
+Check out the link:Committer-Nomination-process[nomination process] for full details.
 
 == Legal
 
