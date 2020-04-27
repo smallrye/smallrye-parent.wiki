@@ -1,0 +1,97 @@
+This document is intended to outline the policy for how SmallRye projects should handle innovation beyond the existing Eclipse MicroProfile specifications.
+
+The below does not represent an exhaustive list of all possible scenarios that could be encountered when seeking to add innovation to a project. In addition, there may be “grey” areas within each path that would require discussion to reach a resolution.
+
+When there is uncertainty about how a particular piece of innovation should be implemented for a project, post a message to the Google Group for community discussion.
+
+NOTE: This policy does not require it to be retroactively applied to existing work that falls into the category of “innovation”. However, it would be beneficial to add the `@Experimental` annotation to already existing innovation. It may be appropriate to update to these approaches when adding new innovations into a project that has innovation implemented in an alternative fashion.
+
+== Decision Tree
+
+=== API changes
+
+* “Net new” additions
+** i.e. New classes, interfaces, etc that don’t currently exist
+** *DO*:
+*** Add to SmallRye project “SR-API” artifact
+**** “SR-API” artifact has a dependency on MP-API
+**** Use `io.smallrye.[project].api` package
+**** Mark new code with `@Experimental(“description”)`
+*** Handle new classes and interfaces in implementation
+**** Depend on “SR-API” artifact and not MP-API
+**** Where possible, use interfaces and abstract classes to allow combined inheritance between MP and SmallRye APIs
+** *RESULT*:
+*** MP TCKs not broken
+*** MP Spec Compatible
+* Enhancements
+** i.e. Addition of fields, methods, etc to existing classes, interfaces, etc
+** *DO*:
+*** Use SmallRye project “SR-API” artifact
+**** Copy MP-API classes, interfaces, etc into “SR-API”, but retain `org.eclipse.microprofile.*` package names.
+**** “SR-API” can contain two package namespaces, MP-API and SR-API
+**** Mark changes with `@Experimental`
+**** NOTE: It may be possible to achieve this outcome without copying MP API into SR SPI, but instead extend MP API classes/interfaces with SR API ones. However, this does have implications for users as the API class being used could change back and forth between MP API to SR API and back again.
+*** Handle new fields, methods, etc in implementation
+**** Depend on “SR-API” artifact and not MP-API
+**** Where possible, use interfaces and abstract classes to allow combined inheritance between MP and SmallRye APIs
+** *RESULT*:
+*** MP TCKs not broken
+**** It’s possible some tests could break, but it would mean the tests are verifying the MP-API signatures, etc, which I don’t think is done today
+*** MP Spec Compatible
+* Modification
+** i.e. Alteration of existing classes, interfaces, methods, fields, etc
+** *DO*:
+*** Use SmallRye project “SR-API” artifact
+**** Copy MP-API classes, interfaces, etc into “SR-API”, but retain `org.eclipse.microprofile.*` package names.
+**** “SR-API” can contain two package namespaces, MP-API and SR-API
+**** Mark changes with `@Experimental(“description”)`
+*** Handle modifications in the implementation
+**** Depend on “SR-API” artifact and not MP-API
+**** Utilize, or define if not present, MP compatibility flag to disable modified behavior
+***** `smallrye.[project].mp-compatibility`
+***** Take this option with caution. We don’t want a spaghetti code of flags and switches to retain compatibility
+**** If the use of an MP compatibility flag is too complicated for this modification, implement without it and any impacts around MP compatibility for downstream use will be discussed
+***** Raise this to project leads and management
+** *RESULT*:
+*** MP TCKs likely broken
+**** Unless `smallrye.[project].mp-compatibility=true` is set
+**** It may be necessary to duplicate the MP TCK test execution in this scenario. Once with no flag set and the failing tests excluded, and another will the flag set and all tests enabled
+** *ALTERNATIVES*:
+*** There may be alternatives that can be used that don’t require modification, and thus breaking changes, but they do have other implications
+*** See “Converting Modifications” section
+
+==== Converting Modifications
+
+These are some alternatives to straight modification of existing MP APIs to retain compatibility. Note that there are tradeoffs.
+
+. Name changes
+** For changes to class and field names, it should be possible to retain the old name and have it delegate to the new for execution. This enables the implementation to use the new names, without breaking the usage of the old ones.
+. Method parameters
+** If method parameters are modified, as long as the types are different, it should be possible to retain the previous method signature and execute the new method passing the appropriate parameters.
+*** This may not always be possible, as it depends on whether the parameters are derivable from each other.
+
+=== Spec behavior changes (presuming no MP-API changes)
+
+* Changes due to inconsistency between spec and actual implementations, where a spec is wrong
+** *DO*:
+*** Make necessary changes to the implementation
+*** Disable any MP TCK tests that fail as a result
+*** Create spec issues to resolve the inconsistency
+** *RESULT*:
+*** MP TCKs passing, but excluding failing tests
+*** MP Spec Compatible, on basis of seeking to fix spec
+* Changes in implementation due to other reasons.
+** This could include:
+*** Supporting Reactive usage
+*** Customizations for downstream projects
+** *DO*:
+*** Make necessary changes to the implementation
+**** Utilize, or define if not present, MP compatibility flag to disable modified behavior
+***** `smallrye.[project].mp-compatibility`
+***** Take this option with caution. We don’t want a spaghetti code of flags and switches to retain compatibility
+**** If the use of an MP compatibility flag is too complicated for this modification, implement without it and any impacts around MP compatibility for downstream use will be discussed
+***** Raise this to project leads and management
+** *RESULT*:
+*** MP TCKs likely broken
+**** Unless `smallrye.[project].mp-compatibility=true` is set
+**** It may be necessary to duplicate the MP TCK test execution in this scenario. Once with no flag set and the failing tests excluded, and another will the flag set and all tests enabled
