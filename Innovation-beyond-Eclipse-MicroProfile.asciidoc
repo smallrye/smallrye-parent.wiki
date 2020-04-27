@@ -2,7 +2,7 @@ This document is intended to outline the policy for how SmallRye projects should
 
 The below does not represent an exhaustive list of all possible scenarios that could be encountered when seeking to add innovation to a project. In addition, there may be “grey” areas within each path that would require discussion to reach a resolution.
 
-When there is uncertainty about how a particular piece of innovation should be implemented for a project, post a message to the Google Group for community discussion.
+When there is uncertainty about how a particular piece of innovation should be implemented for a project, post a message to the https://groups.google.com/forum/#!forum/smallrye[Google Group] for community discussion.
 
 NOTE: This policy does not require it to be retroactively applied to existing work that falls into the category of “innovation”. However, it would be beneficial to add the `@Experimental` annotation to already existing innovation. It may be appropriate to update to these approaches when adding new innovations into a project that has innovation implemented in an alternative fashion.
 
