@@ -3,6 +3,7 @@
 * link:I18N-Messages-and-Logging[I18N Messages and Logging]
 * link:Documentation-process[Project Documentation]
 * link:Release-Process[Release process]
+* link:Innovation-beyond-Eclipse-MicroProfile[Innovation beyond Eclipse MicroProfile]
 
 = Contributing
 
