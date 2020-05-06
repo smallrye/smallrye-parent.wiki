@@ -90,7 +90,7 @@ Here is an example of a Logging interface:
 [source,java]
 ----
 @MessageLogger(projectCode = "SRCFG", length = 5)
-public interface ConfigLogging extends BasicLogger {
+interface ConfigLogging extends BasicLogger {
     ConfigLogging log = Logger.getMessageLogger(ConfigLogging.class, ConfigLogging.class.getPackage().getName());
 
     @LogMessage(level = Logger.Level.WARN)
